@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini proyecto</title>
+    <link rel="stylesheet" href="Assets/Styles.css">
+</head>
+<body>
+  <header>
+      <h1 class="TítulosA" id="LOGO">SMI</h1>
+      <h2 class="TítulosA">Sistema para manejo de inventarios</h2>
+      <h3 class="TítulosA">¡Bienvenido!</h3>
+  </header>
+  <main>
+      <h2 class="VERDE">Selecciona a continuación la funcion que deseas usar:</h2>
+      <!-- formulario.html -->
+<div class="opcion">
+  <h2>
+    Registrar producto
+  </h2>
+  <form id="formulario">
+    <input type="text" name="nombre" placeholder="Nombre del producto">
+    <input type="number" name="precio" placeholder="Precio">
+    <input type="number" name="stock" placeholder="Stock">
+    <button type="submit">Guardar</button>
+  </form>
+</div>
+<script>
+document.getElementById('formulario').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const datos = {
+    nombre: e.target.nombre.value,
+    precio: parseFloat(e.target.precio.value),
+    stock: parseInt(e.target.stock.value)
+  };
+
+  const respuesta = await fetch('http://localhost:3000/api/productos', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos)
+  });
+
+  const resultado = await respuesta.json();
+  console.log('Producto guardado:', resultado);
+});
+</script>
+
+    </main>
+    <!-- <p>AAAAAAAAAAAAA</p> -->
+    <footer>
+        <h2 class="TítulosB">¡Gracias por visitarnos!</h2>
+        <h3 class="TítulosB">Todos los derechos reservados</h3>
+        <h3 class="TítulosB">James Felipe Bocanegra Vásquez</h3>
+    </footer>
+</body>
+</html>
